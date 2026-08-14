@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akshay Pranav — Cloud Security Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0F14;
+    --surface:#12171D;
+    --surface-2:#1A2129;
+    --line:#26303B;
+    --text:#E7EDF2;
+    --text-dim:#8CA0AF;
+    --accent:#E8A33D;
+    --accent-dim:#7A5A25;
+    --ok:#4FD1A5;
+    --radius:10px;
+    --maxw:1080px;
+    color-scheme: dark;
+  }
+  html[data-theme="light"]{
+    --ink:#F5F3EE;
+    --surface:#FFFFFF;
+    --surface-2:#EFEBE2;
+    --line:#DAD4C6;
+    --text:#181410;
+    --text-dim:#5C5548;
+    --accent:#B5731A;
+    --accent-dim:#E8CBA0;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    transition:background .25s ease, color .25s ease;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  section{padding:88px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--ink) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:var(--maxw);margin:0 auto;}
+  .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--text-dim);}
+  .nav-links a{text-decoration:none;transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-actions{display:flex;gap:12px;align-items:center;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:6px;font-size:14px;font-weight:600;
+    text-decoration:none;border:1px solid var(--line);cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+  .btn-solid{background:var(--accent);color:#14100A;border-color:var(--accent);}
+  .btn-solid:hover{filter:brightness(1.08);}
+  .btn-ghost{background:transparent;color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);}
+  .icon-btn:hover{border-color:var(--accent);}
+
+  @media (max-width:720px){ .nav-links{display:none;} }
+
+  /* Hero */
+  .hero{padding-top:72px;padding-bottom:72px;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;
+    color:var(--ok);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:"›";color:var(--accent);}
+  h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(34px,5vw,54px);line-height:1.06;letter-spacing:-.01em;margin:0 0 20px;
+  }
+  h1 .accent{color:var(--accent);}
+  .lede{color:var(--text-dim);font-size:17px;max-width:52ch;margin:0 0 30px;}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px;}
+  .status-widget{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--surface);border:1px solid var(--line);
+    padding:10px 16px;border-radius:999px;font-size:13px;color:var(--text-dim);
+  }
+  .status-widget .pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);position:relative;}
+  .status-widget .pulse::after{
+    content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ok);
+    animation:pulse 2s ease-out infinite;
+  }
+  @keyframes pulse{0%{transform:scale(.6);opacity:.9;}100%{transform:scale(2.1);opacity:0;}}
+
+  /* IAM policy signature card */
+  .policy-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);
+  }
+  .policy-head{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-dim);
+  }
+  .policy-head .lights{display:flex;gap:6px;margin-right:6px;}
+  .policy-head .lights span{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .policy-body{padding:18px 20px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.75;color:var(--text-dim);}
+  .policy-body .k{color:#7EB6E0;}
+  .policy-body .s{color:var(--accent);}
+  .policy-body .ok{color:var(--ok);}
+
+  /* Section headings */
+  .sec-head{margin-bottom:44px;}
+  .sec-num{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-size:13px;letter-spacing:.08em;}
+  .sec-title{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;margin:8px 0 0;}
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none;} }
+
+  /* BUILD / SECURE giant teaser split */
+  .teaser-split{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);}
+  @media (max-width:760px){.teaser-split{grid-template-columns:1fr;}}
+  .teaser{
+    position:relative;padding:64px 40px;overflow:hidden;text-decoration:none;color:var(--text);
+    border-right:1px solid var(--line);transition:background .3s ease;
+    display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;
+  }
+  .teaser:last-child{border-right:none;}
+  .teaser:hover{background:var(--surface);}
+  .teaser .t-word{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:.92;
+    font-size:clamp(48px,7vw,84px);letter-spacing:-.02em;
+    color:var(--line);-webkit-text-stroke:1px var(--text-dim);
+    transition:color .3s ease;
+  }
+  .teaser:hover .t-word{color:var(--accent);-webkit-text-stroke:1px var(--accent);}
+  .teaser .t-copy{color:var(--text-dim);font-size:14px;margin:18px 0 8px;max-width:34ch;}
+  .teaser .t-link{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--accent);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .teaser .t-index{
+    position:absolute;top:28px;right:32px;font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--text-dim);
+  }
+
+  /* Filmstrip / terminal log strip */
+  .filmstrip-wrap{padding:60px 0;border-bottom:1px solid var(--line);}
+  .filmstrip-head{max-width:var(--maxw);margin:0 auto 28px;padding:0 24px;}
+  .filmstrip{
+    display:flex;gap:16px;overflow-x:auto;padding:4px 24px 20px;scroll-snap-type:x proximity;
+    -ms-overflow-style:none;scrollbar-width:thin;
+  }
+  .film-card{
+    scroll-snap-align:start;flex:0 0 auto;width:290px;
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;
+    padding:0;overflow:hidden;
+  }
+  .film-head{
+    display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim);
+  }
+  .film-head .dot3{display:flex;gap:5px;}
+  .film-head .dot3 span{width:8px;height:8px;border-radius:50%;background:var(--line);}
+  .film-body{padding:16px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ok);white-space:pre-wrap;min-height:64px;}
+  .film-body .prompt{color:var(--text-dim);}
+  .film-caption{
+    display:flex;justify-content:space-between;padding:10px 14px;border-top:1px dashed var(--line);
+    font-size:11.5px;color:var(--text-dim);
+  }
+  .film-caption .repo{color:var(--accent);}
+
+  /* Tech marquee */
+  .marquee-wrap{padding:36px 0;border-bottom:1px solid var(--line);overflow:hidden;}
+  .marquee-label{
+    max-width:var(--maxw);margin:0 auto 18px;padding:0 24px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;color:var(--text-dim);
+  }
+  .marquee-track{display:flex;width:max-content;animation:scrollx 26s linear infinite;}
+  .marquee-track:hover{animation-play-state:paused;}
+  .marquee-item{
+    display:flex;align-items:center;gap:10px;padding:0 36px;
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;color:var(--text-dim);
+    white-space:nowrap;
+  }
+  .marquee-item::before{content:"◆";color:var(--accent);font-size:10px;}
+  @keyframes scrollx{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion:reduce){ .marquee-track{animation:none;} }
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 260px;gap:48px;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--text-dim);margin:0 0 16px;max-width:62ch;}
+  .locbadge{
+    align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;font-size:13px;color:var(--text-dim);
+  }
+  .locbadge .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);}
+  .locbadge .row:last-child{border-bottom:none;}
+  .locbadge .lbl{color:var(--text-dim);}
+  .locbadge .val{color:var(--text);font-family:'IBM Plex Mono',monospace;}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media (max-width:860px){.skills-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .skill-card h4{margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:15px;}
+  .tag-list{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-dim);
+    border:1px solid var(--line);border-radius:4px;padding:4px 8px;
+  }
+
+  /* Projects */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  @media (max-width:760px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;gap:14px;
+  }
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+  .proj-title{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;margin:0;}
+  .proj-links{display:flex;gap:8px;flex-shrink:0;}
+  .proj-links a{
+    font-size:12px;font-family:'IBM Plex Mono',monospace;border:1px solid var(--line);
+    border-radius:5px;padding:6px 10px;text-decoration:none;color:var(--text-dim);
+  }
+  .proj-links a:hover{border-color:var(--accent);color:var(--accent);}
+  .proj-card ul{margin:0;padding-left:18px;color:var(--text-dim);font-size:14px;}
+  .proj-card li{margin-bottom:6px;}
+
+  /* Timeline */
+  .timeline{position:relative;padding-left:28px;}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line);}
+  .t-item{position:relative;padding-bottom:34px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";position:absolute;left:-28px;top:4px;width:11px;height:11px;border-radius:50%;
+    background:var(--ink);border:2px solid var(--accent);
+  }
+  .t-role{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;margin:0;}
+  .t-meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);margin:2px 0 8px;}
+  .t-desc{color:var(--text-dim);font-size:14px;max-width:60ch;margin:0;}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  @media (max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+  form{display:flex;flex-direction:column;gap:14px;}
+  label{font-size:12px;color:var(--text-dim);font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;}
+  input,textarea{
+    width:100%;background:var(--surface);border:1px solid var(--line);border-radius:6px;
+    padding:12px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;
+  }
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+  textarea{resize:vertical;min-height:110px;}
+  .handles{display:flex;flex-direction:column;gap:10px;}
+  .handle{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;
+    text-decoration:none;color:var(--text);font-size:14px;
+  }
+  .handle:hover{border-color:var(--accent);}
+  .handle .h-label{color:var(--text-dim);font-family:'IBM Plex Mono',monospace;font-size:12px;}
+  .form-note{font-size:12px;color:var(--text-dim);margin-top:2px;}
+
+  footer{padding:28px 0;text-align:center;color:var(--text-dim);font-size:13px;}
+  footer .fnav{display:flex;gap:18px;justify-content:center;margin-top:10px;}
+  footer a{text-decoration:none;color:var(--text-dim);}
+  footer a:hover{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot"></span> AKSHAY<span style="color:var(--accent)">.</span>PRANAV</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">◐</button>
+      <a class="btn btn-solid" href="resume.pdf" download>Download Résumé</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">cloud security · devsecops</div>
+      <h1>Securing cloud infrastructure<br>one <span class="accent">least-privilege policy</span> at a time.</h1>
+      <p class="lede">B.E. Computer Science graduate focused on AWS security, IAM access control, and shipping Terraform + CI/CD pipelines that fail loud before misconfigurations reach production.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="#projects">View Projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+      </div>
+      <div class="status-widget"><span class="pulse"></span> Currently building: automated IAM least-privilege policy generator</div>
+    </div>
+
+    <div class="policy-card" aria-hidden="true">
+      <div class="policy-head"><span class="lights"><span></span><span></span><span></span></span> iam-policy.json</div>
+      <div class="policy-body">
+<span class="k">{</span><br>
+&nbsp;&nbsp;<span class="k">"Version"</span>: <span class="s">"2012-10-17"</span>,<br>
+&nbsp;&nbsp;<span class="k">"Statement"</span>: [<span class="k">{</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"Effect"</span>: <span class="ok">"Allow"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"Principal"</span>: <span class="s">"recruiter"</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"Action"</span>: [<span class="s">"s3:ViewPortfolio"</span>],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"Resource"</span>: <span class="s">"arn:profile:akshay"</span><br>
+&nbsp;&nbsp;<span class="k">}]</span><br>
+<span class="k">}</span>
+              </div>
+    </div>
+  </div>
+</section>
+
+<div class="teaser-split reveal">
+  <a class="teaser" href="#projects">
+    <span class="t-index">01</span>
+    <span class="t-word">BUILD</span>
+    <p class="t-copy">Terraform, AWS, and pipelines shipped end-to-end — the infrastructure side of the work.</p>
+    <span class="t-link">/projects →</span>
+  </a>
+  <a class="teaser" href="#skills">
+    <span class="t-index">02</span>
+    <span class="t-word">SECURE</span>
+    <p class="t-copy">IAM, least privilege, key management, and scanning that stops bad config before it ships.</p>
+    <span class="t-link">/skills →</span>
+  </a>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-num">01 — ABOUT</div><h2 class="sec-title">Background</h2></div>
+    <div class="about-grid">
+      <p>
+        I got into security by way of infrastructure — the more I built on AWS, the more I wanted to understand exactly who could touch what, and why. That curiosity turned into a habit of treating every deployment as a threat model: private subnets by default, IAM scoped to the task at hand, and scans wired into CI so a bad config never quietly ships.
+        <br><br>
+        I like problems with a clear blast radius — access control, key management, pipeline security — where getting the boundary right actually matters. Outside of coursework, I've run my own small technical practice (Digitaliv), which taught me to own delivery end-to-end under real deadlines, not just in a sandboxed lab.
+      </p>
+      <div class="locbadge">
+        <div class="row"><span class="lbl">Location</span><span class="val">Chennai, IN</span></div>
+        <div class="row"><span class="lbl">Timezone</span><span class="val">IST · GMT+5:30</span></div>
+        <div class="row"><span class="lbl">Open to</span><span class="val">Internship / Entry</span></div>
+        <div class="row"><span class="lbl">Preferred</span><span class="val">BLR · MAA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-num">02 — SKILLSET</div><h2 class="sec-title">Tools I actually use</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h4>Cloud (AWS)</h4>
+        <div class="tag-list">
+          <span class="tag">IAM</span><span class="tag">VPC</span><span class="tag">EC2</span>
+          <span class="tag">ECS Fargate</span><span class="tag">RDS</span><span class="tag">S3</span>
+          <span class="tag">KMS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h4>IaC & DevSecOps</h4>
+        <div class="tag-list">
+          <span class="tag">Terraform</span><span class="tag">HCL</span><span class="tag">Checkov</span>
+          <span class="tag">Trivy</span><span class="tag">GitHub Actions</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h4>Security Concepts</h4>
+        <div class="tag-list">
+          <span class="tag">Least Privilege</span><span class="tag">RBAC</span>
+          <span class="tag">Cross-Account Access</span><span class="tag">Key Rotation</span>
+          <span class="tag">SSE-KMS</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h4>Languages & Certs</h4>
+        <div class="tag-list">
+          <span class="tag">Python</span><span class="tag">AWS Cloud Practitioner</span>
+          <span class="tag">AWS Cloud Quest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap reveal">
+  <div class="marquee-label">TOOLCHAIN — SCROLL PAUSES ON HOVER</div>
+  <div class="marquee-track">
+    <div class="marquee-item">Terraform</div>
+    <div class="marquee-item">AWS IAM</div>
+    <div class="marquee-item">GitHub Actions</div>
+    <div class="marquee-item">Checkov</div>
+    <div class="marquee-item">Trivy</div>
+    <div class="marquee-item">AWS KMS</div>
+    <div class="marquee-item">Python</div>
+    <div class="marquee-item">VPC</div>
+    <div class="marquee-item">Terraform</div>
+    <div class="marquee-item">AWS IAM</div>
+    <div class="marquee-item">GitHub Actions</div>
+    <div class="marquee-item">Checkov</div>
+    <div class="marquee-item">Trivy</div>
+    <div class="marquee-item">AWS KMS</div>
+    <div class="marquee-item">Python</div>
+    <div class="marquee-item">VPC</div>
+  </div>
+</div>
+
+<div class="filmstrip-wrap reveal">
+  <div class="filmstrip-head">
+    <div class="sec-num">— FROM THE TERMINAL</div>
+    <h2 class="sec-title" style="font-size:22px;">Recent runs</h2>
+  </div>
+  <div class="filmstrip">
+    <div class="film-card">
+      <div class="film-head"><span class="dot3"><span></span><span></span><span></span></span> deploy.log</div>
+      <div class="film-body"><span class="prompt">$</span> terraform apply
+VPC + 3-tier layout applied
+0 errors, 0 warnings</div>
+      <div class="film-caption"><span class="repo">3-tier-aws-infra</span><span>2025</span></div>
+    </div>
+    <div class="film-card">
+      <div class="film-head"><span class="dot3"><span></span><span></span><span></span></span> scan.log</div>
+      <div class="film-body"><span class="prompt">$</span> checkov -d .
+Passed checks: 42
+Failed checks: 0</div>
+      <div class="film-caption"><span class="repo">security-pipeline</span><span>2025</span></div>
+    </div>
+    <div class="film-card">
+      <div class="film-head"><span class="dot3"><span></span><span></span><span></span></span> trivy.log</div>
+      <div class="film-body"><span class="prompt">$</span> trivy image app:latest
+CRITICAL: 0
+Build: passed</div>
+      <div class="film-caption"><span class="repo">security-pipeline</span><span>2025</span></div>
+    </div>
+    <div class="film-card">
+      <div class="film-head"><span class="dot3"><span></span><span></span><span></span></span> iam-audit.log</div>
+      <div class="film-body"><span class="prompt">$</span> aws iam simulate
+Least-privilege: verified
+Wildcards found: 0</div>
+      <div class="film-caption"><span class="repo">3-tier-aws-infra</span><span>2025</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-num">03 — PROJECTS</div><h2 class="sec-title">Featured work</h2></div>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3 class="proj-title">Secure 3-Tier AWS Infrastructure</h3>
+          <div class="proj-links">
+            <a href="https://github.com/akshaypranv" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </div>
+        <div class="tag-list">
+          <span class="tag">Terraform</span><span class="tag">VPC</span><span class="tag">IAM</span><span class="tag">EC2/ECS</span><span class="tag">S3/RDS</span>
+        </div>
+        <ul>
+          <li><b>Problem:</b> Flat, over-permissioned AWS environments are easy to breach laterally.</li>
+          <li><b>What I built:</b> Hardened 3-tier architecture — separate networking, compute, and data layers via Terraform.</li>
+          <li><b>Security controls:</b> Least-privilege IAM, private subnets for app/DB tiers, locked-down security groups.</li>
+        </ul>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3 class="proj-title">Automated Security Scanning Pipeline</h3>
+          <div class="proj-links">
+            <a href="https://github.com/akshaypranv" target="_blank" rel="noopener">Repo ↗</a>
+          </div>
+        </div>
+        <div class="tag-list">
+          <span class="tag">GitHub Actions</span><span class="tag">Checkov</span><span class="tag">Trivy</span>
+        </div>
+        <ul>
+          <li><b>Problem:</b> Misconfigured IaC and vulnerable images shouldn't reach deployment.</li>
+          <li><b>What I built:</b> CI/CD workflow that lints Terraform (Checkov) and scans containers (Trivy) on every push.</li>
+          <li><b>Enforcement:</b> Build fails automatically on CRITICAL findings, before anything ships.</li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="form-note" style="margin-top:18px;">Prototype note: repo links currently point to the GitHub profile — swap in project-specific repo/demo URLs when available.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-num">04 — EXPERIENCE</div><h2 class="sec-title">Timeline</h2></div>
+    <div class="timeline">
+      <div class="t-item">
+        <p class="t-role">Founder — Digitaliv</p>
+        <p class="t-meta">Independent · Ongoing</p>
+        <p class="t-desc">Owned end-to-end technical delivery, client communication, and system execution under deadline pressure — with disciplined, secure configuration management throughout.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-role">B.E., Computer Science Engineering</p>
+        <p class="t-meta">Education</p>
+        <p class="t-desc">Core coursework alongside self-directed focus on AWS cloud security, IAM design, and DevSecOps pipeline automation.</p>
+      </div>
+      <div class="t-item">
+        <p class="t-role">AWS Certified Cloud Practitioner · AWS Cloud Quest</p>
+        <p class="t-meta">Certifications</p>
+        <p class="t-desc">Foundational and hands-on AWS credentials underpinning the infrastructure and security work above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:24px;"><div class="sec-num">05 — CONTACT</div><h2 class="sec-title">Let's talk</h2></div>
+      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button class="btn btn-solid" type="submit" style="align-self:flex-start;margin-top:4px;">Send Message</button>
+        <p class="form-note">Prototype note: replace the Formspree endpoint above (or swap in EmailJS) with a live form ID before shipping.</p>
+      </form>
+    </div>
+    <div>
+      <div class="handles">
+        <a class="handle" href="mailto:akshaypranv@gmail.com"><span>akshaypranv@gmail.com</span><span class="h-label">EMAIL</span></a>
+        <a class="handle" href="https://www.linkedin.com/in/akshay-pranav-0613252aa/" target="_blank" rel="noopener"><span>/in/akshay-pranav</span><span class="h-label">LINKEDIN</span></a>
+        <a class="handle" href="https://github.com/akshaypranv" target="_blank" rel="noopener"><span>@akshaypranv</span><span class="h-label">GITHUB</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Akshay Pranav — built as a portfolio prototype</div>
+  <div class="fnav">
+    <a href="mailto:akshaypranv@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/akshay-pranav-0613252aa/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/akshaypranv" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  const toggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  toggle.addEventListener('click', () => {
+    const isLight = root.getAttribute('data-theme') === 'light';
+    root.setAttribute('data-theme', isLight ? 'dark' : 'light');
+  });
+
+  // Prototype-only: prevent actual network submission of the placeholder form
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    if (document.getElementById('contactForm').action.includes('YOUR_FORM_ID')) {
+      e.preventDefault();
+      alert('Prototype form — wire up a real Formspree/EmailJS endpoint to enable submissions.');
+    }
+  });
+</script>
+
+</body>
+</html>
